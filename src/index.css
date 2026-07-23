@@ -1,0 +1,207 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Geist";
+  src: url("./assets/fonts/Geist-Variable.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-display: "Geist", ui-sans-serif, -apple-system, sans-serif;
+  --font-sans: "Geist", ui-sans-serif, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", monospace;
+
+  --color-ink: #05070d;
+  --color-navy-950: #070b16;
+  --color-navy-900: #0b1120;
+  --color-navy-800: #101a30;
+  --color-navy-700: #16223f;
+  --color-navy-600: #1d2c52;
+  --color-navy-500: #26386b;
+
+  --color-blue-500: #2f5aa8;
+  --color-blue-400: #3f74c9;
+  --color-blue-300: #5f93e0;
+  --color-blue-200: #93b7ee;
+
+  --color-smoke-700: #2a3140;
+  --color-smoke-500: #4a5468;
+  --color-smoke-300: #8791a3;
+  --color-smoke-100: #c7ccd6;
+
+  --color-gold-500: #c9a15a;
+  --color-gold-400: #dcb876;
+  --color-gold-300: #ead6a8;
+
+  --color-paper: #f4f2ec;
+
+  --animate-drift: drift 8s ease-in-out infinite;
+  --animate-orbit: orbit 24s linear infinite;
+  --animate-orbit-rev: orbit-rev 30s linear infinite;
+  --animate-shimmer: shimmer 3s linear infinite;
+  --animate-glow-drift: glow-drift 16s ease-in-out infinite;
+
+  @keyframes drift {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(4deg); }
+  }
+  @keyframes glow-drift {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(40px, -50px) scale(1.12); }
+    66% { transform: translate(-30px, 30px) scale(0.95); }
+  }
+  @keyframes orbit {
+    from { transform: rotate(0deg) translateX(var(--orbit-radius, 160px)) rotate(0deg); }
+    to { transform: rotate(360deg) translateX(var(--orbit-radius, 160px)) rotate(-360deg); }
+  }
+  @keyframes orbit-rev {
+    from { transform: rotate(360deg) translateX(var(--orbit-radius, 160px)) rotate(-360deg); }
+    to { transform: rotate(0deg) translateX(var(--orbit-radius, 160px)) rotate(0deg); }
+  }
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+}
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--color-navy-950);
+  color: var(--color-smoke-100);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  color: #f3f1ea;
+  text-wrap: balance;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+::selection {
+  background: var(--color-gold-500);
+  color: var(--color-navy-950);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.font-numeric {
+  font-variant-numeric: tabular-nums;
+}
+
+.mesh-bg {
+  background:
+    radial-gradient(60% 50% at 15% 10%, rgba(63, 116, 201, 0.35), transparent 60%),
+    radial-gradient(50% 40% at 85% 15%, rgba(201, 161, 90, 0.14), transparent 60%),
+    radial-gradient(70% 60% at 50% 100%, rgba(47, 90, 168, 0.28), transparent 60%),
+    linear-gradient(180deg, #070b16 0%, #0b1120 40%, #0d1428 100%);
+}
+
+.grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.gradient-card {
+  position: relative;
+  background:
+    linear-gradient(155deg, rgba(29, 44, 82, 0.55) 0%, rgba(11, 17, 32, 0.75) 55%, rgba(16, 26, 48, 0.65) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease;
+}
+
+.gradient-card-gold {
+  background:
+    linear-gradient(155deg, rgba(201, 161, 90, 0.16) 0%, rgba(16, 26, 48, 0.8) 45%, rgba(29, 44, 82, 0.6) 100%);
+  border: 1px solid rgba(201, 161, 90, 0.22);
+}
+
+.glow-hover {
+  transition: box-shadow 0.4s ease, border-color 0.4s ease, transform 0.4s ease;
+}
+
+.glow-hover:hover {
+  border-color: rgba(95, 147, 224, 0.45);
+  box-shadow: 0 0 0 1px rgba(95, 147, 224, 0.15), 0 24px 60px -20px rgba(47, 90, 168, 0.45);
+  transform: translateY(-4px);
+}
+
+.glow-hover-gold:hover {
+  border-color: rgba(201, 161, 90, 0.5);
+  box-shadow: 0 0 0 1px rgba(201, 161, 90, 0.2), 0 24px 60px -20px rgba(201, 161, 90, 0.35);
+  transform: translateY(-4px);
+}
+
+/* Ambient variants: glow is always on, brightens further on hover — for
+   widgets that should read as "alive" without needing a cursor over them. */
+.glow-ambient {
+  box-shadow: 0 0 1px rgba(95, 147, 224, 0.3), 0 0 70px -12px rgba(95, 147, 224, 0.35), 0 30px 60px -20px rgba(47, 90, 168, 0.65);
+  transition: box-shadow 0.4s ease, border-color 0.4s ease, transform 0.4s ease;
+}
+
+.glow-ambient:hover {
+  border-color: rgba(95, 147, 224, 0.55);
+  box-shadow: 0 0 0 1px rgba(95, 147, 224, 0.35), 0 0 90px -10px rgba(95, 147, 224, 0.5), 0 34px 70px -16px rgba(47, 90, 168, 0.7);
+  transform: translateY(-4px);
+}
+
+.glow-ambient-gold {
+  box-shadow: 0 0 1px rgba(220, 184, 118, 0.35), 0 0 70px -12px rgba(220, 184, 118, 0.35), 0 30px 60px -20px rgba(201, 161, 90, 0.6);
+  transition: box-shadow 0.4s ease, border-color 0.4s ease, transform 0.4s ease;
+}
+
+.glow-ambient-gold:hover {
+  border-color: rgba(220, 184, 118, 0.6);
+  box-shadow: 0 0 0 1px rgba(220, 184, 118, 0.4), 0 0 90px -10px rgba(220, 184, 118, 0.5), 0 34px 70px -16px rgba(201, 161, 90, 0.65);
+  transform: translateY(-4px);
+}
+
+.glass-panel {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(16px);
+}
+
+.shimmer-text {
+  background: linear-gradient(110deg, var(--color-smoke-100) 30%, var(--color-gold-300) 45%, var(--color-blue-200) 55%, var(--color-smoke-100) 70%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
