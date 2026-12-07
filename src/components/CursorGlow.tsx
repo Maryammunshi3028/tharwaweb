@@ -10,7 +10,7 @@ interface CursorGlowProps {
  * rect) rather than its own onMouseMove — keeps it permanently pointer-events-none
  * so it never intercepts clicks on content painted above it.
  */
-export default function CursorGlow({ color = 'rgba(95,147,224,0.16)', size = 480 }: CursorGlowProps) {
+export default function CursorGlow({ color = 'rgba(157,178,230,0.16)', size = 480 }: CursorGlowProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const glowRef = useRef<HTMLDivElement>(null)
 

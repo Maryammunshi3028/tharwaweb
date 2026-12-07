@@ -51,7 +51,7 @@ export default function Audience() {
   const { openWaitlist } = useWaitlist()
 
   return (
-    <section id="audience" className="relative overflow-hidden border-t border-white/5 py-28 lg:py-36">
+    <section id="audience" className="relative overflow-hidden border-t border-brand-900/8 py-28 lg:py-36">
       <ParallaxLayer speed={35}>
         <GradientBlobs variant="section" />
       </ParallaxLayer>
@@ -74,13 +74,13 @@ export default function Audience() {
               type="button"
               onClick={() => setTab(t.key)}
               className={`relative rounded-full px-5 py-2.5 text-sm font-medium transition-colors ${
-                tab === t.key ? 'text-navy-950' : 'text-smoke-100/80 hover:text-smoke-100'
+                tab === t.key ? 'text-white' : 'text-smoke-100/80 hover:text-smoke-100'
               }`}
             >
               {tab === t.key && (
                 <motion.span
                   layoutId="audience-pill"
-                  className="absolute inset-0 rounded-full bg-gradient-to-r from-gold-500 to-gold-300"
+                  className="absolute inset-0 rounded-full btn-primary"
                   transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                 />
               )}
@@ -111,7 +111,7 @@ export default function Audience() {
                 </p>
                 <MagneticButton
                   onClick={() => openWaitlist(current.cta.role)}
-                  className="mt-8 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-gold-500 to-gold-300 px-6 py-3 text-sm font-semibold text-navy-950 shadow-lg shadow-gold-500/20"
+                  className="mt-8 inline-flex items-center gap-2 rounded-full btn-primary px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand-700/20"
                   strength={0.3}
                 >
                   {current.cta.label} <ArrowRight size={16} />

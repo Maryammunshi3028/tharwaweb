@@ -5,7 +5,7 @@ const MAX_DURATION_MS = 3200
 
 export default function IntroSplash() {
   const [visible, setVisible] = useState(
-    () => typeof window !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    () => typeof window !== 'undefined' && window.location.pathname === '/' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   )
   const overlayRef = useRef<HTMLDivElement>(null)
   const wordRef = useRef<HTMLHeadingElement>(null)
@@ -68,7 +68,7 @@ export default function IntroSplash() {
     >
       <h1
         ref={wordRef}
-        className="font-display text-5xl font-semibold tracking-tight text-[#f3f1ea] sm:text-7xl"
+        className="font-display text-5xl font-semibold tracking-tight text-ink sm:text-7xl"
       >
         Tharwa<span className="text-gold-300">Qa</span>
       </h1>

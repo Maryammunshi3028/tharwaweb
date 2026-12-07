@@ -109,7 +109,7 @@ export default function Sharia() {
         description="Every opportunity on TharwaQa passes through certified governance before it reaches an investor — not adapted for compliance after the fact, but built from Sharia principles from day one."
       />
 
-      <section className="relative overflow-hidden border-t border-white/5 py-20 lg:py-28">
+      <section className="relative overflow-hidden border-t border-brand-900/8 py-20 lg:py-28">
         <ParallaxLayer speed={25}>
           <GradientBlobs variant="section" />
         </ParallaxLayer>
@@ -132,11 +132,11 @@ export default function Sharia() {
             {ratioChecks.map((check, i) => (
               <Reveal key={check.title} delay={(i % 2) * 0.08}>
                 <div className="gradient-card glow-hover flex h-full items-start gap-5 rounded-3xl p-7">
-                  <RadialGauge value={check.metric} size={64} stroke={6} color="#dcb876" />
+                  <RadialGauge value={check.metric} size={64} stroke={6} color="#b8992f" />
                   <div>
                     <div className="flex items-center gap-2">
                       <check.icon size={16} className="text-gold-300" />
-                      <h3 className="text-base font-semibold text-[#f3f1ea]">{check.title}</h3>
+                      <h3 className="text-base font-semibold text-ink">{check.title}</h3>
                     </div>
                     <p className="mt-2 text-sm leading-relaxed text-smoke-300">{check.copy}</p>
                     <p className="mt-3 text-xs uppercase tracking-[0.08em] text-smoke-500">{check.metricLabel}</p>
@@ -148,7 +148,7 @@ export default function Sharia() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden border-t border-white/5 py-20 lg:py-28">
+      <section className="relative overflow-hidden border-t border-brand-900/8 py-20 lg:py-28">
         <ParallaxLayer speed={30}>
           <GradientBlobs variant="section" />
         </ParallaxLayer>
@@ -169,7 +169,7 @@ export default function Sharia() {
                   <span className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-gold-500/25 to-gold-300/5 text-gold-300">
                     <c.icon size={20} />
                   </span>
-                  <h3 className="mt-5 text-sm font-semibold text-[#f3f1ea]">{c.name}</h3>
+                  <h3 className="mt-5 text-sm font-semibold text-ink">{c.name}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-smoke-300">{c.purpose}</p>
                 </div>
               </Reveal>
@@ -178,7 +178,7 @@ export default function Sharia() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden border-t border-white/5 py-20 lg:py-28">
+      <section className="relative overflow-hidden border-t border-brand-900/8 py-20 lg:py-28">
         <div className="mesh-bg absolute inset-0 -z-20 opacity-50" />
         <ParallaxLayer speed={30}>
           <GradientBlobs variant="section" />
@@ -209,7 +209,7 @@ export default function Sharia() {
                   <p className={`text-xs font-semibold uppercase tracking-[0.12em] ${i === 0 ? 'text-gold-300' : 'text-smoke-300'}`}>
                     {phase.label}
                   </p>
-                  <h3 className="mt-3 text-2xl font-semibold text-[#f3f1ea]">{phase.title}</h3>
+                  <h3 className="mt-3 text-2xl font-semibold text-ink">{phase.title}</h3>
                   <ul className="mt-6 space-y-3">
                     {phase.points.map((point) => (
                       <li key={point} className="flex items-start gap-3 text-sm leading-relaxed text-smoke-100/85">
@@ -225,7 +225,7 @@ export default function Sharia() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden border-t border-white/5 py-20 lg:py-28">
+      <section className="relative overflow-hidden border-t border-brand-900/8 py-20 lg:py-28">
         <ParallaxLayer speed={25}>
           <GradientBlobs variant="section" />
         </ParallaxLayer>
@@ -247,7 +247,7 @@ export default function Sharia() {
                   <span className="mx-auto grid h-12 w-12 place-items-center rounded-xl bg-gradient-to-br from-blue-400/20 to-blue-500/5 text-blue-300">
                     <step.icon size={20} />
                   </span>
-                  <h3 className="mt-5 text-base font-semibold text-[#f3f1ea]">{step.title}</h3>
+                  <h3 className="mt-5 text-base font-semibold text-ink">{step.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-smoke-300">{step.copy}</p>
                 </div>
               </Reveal>

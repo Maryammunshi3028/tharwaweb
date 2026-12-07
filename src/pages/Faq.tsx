@@ -48,7 +48,7 @@ export default function Faq() {
         description="If something's still unclear after this, email us — we'd rather explain it properly than have you guess."
       />
 
-      <section className="relative overflow-hidden border-t border-white/5 py-20 lg:py-28">
+      <section className="relative overflow-hidden border-t border-brand-900/8 py-20 lg:py-28">
         <ParallaxLayer speed={25}>
           <GradientBlobs variant="section" />
         </ParallaxLayer>
@@ -66,7 +66,7 @@ export default function Faq() {
                       className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
                       aria-expanded={isOpen}
                     >
-                      <span className="text-base font-medium text-[#f3f1ea]">{item.q}</span>
+                      <span className="text-base font-medium text-ink">{item.q}</span>
                       <ChevronDown
                         size={18}
                         className={`shrink-0 text-smoke-300 transition-transform duration-300 ${isOpen ? 'rotate-180 text-gold-300' : ''}`}

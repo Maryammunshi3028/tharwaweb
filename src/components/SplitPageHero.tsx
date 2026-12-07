@@ -32,7 +32,7 @@ export default function SplitPageHero({ eyebrow, title, description }: SplitPage
               {title}
             </h1>
           </div>
-          <p className="border-white/10 text-sm leading-relaxed text-smoke-100/75 lg:border-l lg:pl-8 lg:text-base">
+          <p className="border-brand-900/12 text-sm leading-relaxed text-smoke-100/75 lg:border-l lg:pl-8 lg:text-base">
             {description}
           </p>
         </Reveal>

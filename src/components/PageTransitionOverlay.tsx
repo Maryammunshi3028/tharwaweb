@@ -1,9 +1,9 @@
 import { motion, useReducedMotion } from 'motion/react'
 
 const bars = [
-  { bg: 'linear-gradient(160deg, #070b16, #101a30)', delay: 0 },
-  { bg: 'linear-gradient(160deg, #101a30, #26386b)', delay: 0.06 },
-  { bg: 'linear-gradient(160deg, #26386b, #c9a15a)', delay: 0.12 },
+  { bg: 'linear-gradient(160deg, #f5f7fc, #e4ebf9)', delay: 0 },
+  { bg: 'linear-gradient(160deg, #c6d3f1, #6f88c6)', delay: 0.06 },
+  { bg: 'linear-gradient(160deg, #2d4785, #b8992f)', delay: 0.12 },
 ]
 
 /** A shutter/slideshow-style wipe, keyed by route in the parent via `pathKey`. */

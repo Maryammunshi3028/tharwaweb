@@ -5,14 +5,17 @@ import './index.css'
 import App from './App.tsx'
 import SmoothScroll from './components/SmoothScroll.tsx'
 import { WaitlistProvider } from './context/WaitlistContext.tsx'
+import { AuthProvider } from './context/AuthContext.tsx'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
       <SmoothScroll>
-        <WaitlistProvider>
-          <App />
-        </WaitlistProvider>
+        <AuthProvider>
+          <WaitlistProvider>
+            <App />
+          </WaitlistProvider>
+        </AuthProvider>
       </SmoothScroll>
     </BrowserRouter>
   </StrictMode>,

@@ -51,7 +51,13 @@ export default function Globe({ className = '' }: { className?: string }) {
     const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100)
     camera.position.set(0, 0, 5.4)
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
+    let renderer: THREE.WebGLRenderer
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
+    } catch {
+      // No WebGL (old device, disabled GPU): skip the decorative globe rather than crash the page.
+      return
+    }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75))
     container.appendChild(renderer.domElement)
 
@@ -71,11 +77,11 @@ export default function Globe({ className = '' }: { className?: string }) {
     group.add(createWireframeOverlay(RADIUS))
 
     const glow = makeGlowTexture()
-    group.add(makeMarker(HUB.lat, HUB.lng, '#dcb876', 0.28, glow))
-    EXPANSION_CITIES.forEach((c) => group.add(makeMarker(c.lat, c.lng, '#5f93e0', 0.18, glow)))
+    group.add(makeMarker(HUB.lat, HUB.lng, '#b8992f', 0.28, glow))
+    EXPANSION_CITIES.forEach((c) => group.add(makeMarker(c.lat, c.lng, '#3a5699', 0.18, glow)))
 
     const arcs = EXPANSION_CITIES.map((c) => {
-      const arc = makeArc(HUB.lat, HUB.lng, c.lat, c.lng, '#dcb876')
+      const arc = makeArc(HUB.lat, HUB.lng, c.lat, c.lng, '#b8992f')
       group.add(arc.line, arc.pulse)
       return arc
     })

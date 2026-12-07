@@ -19,7 +19,13 @@ export default function AmbientEarth({ className = '' }: { className?: string })
     const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 100)
     camera.position.set(0, 0, 6.4)
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
+    let renderer: THREE.WebGLRenderer
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
+    } catch {
+      // No WebGL (old device, disabled GPU): skip the decorative globe rather than crash the page.
+      return
+    }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5))
     container.appendChild(renderer.domElement)
 

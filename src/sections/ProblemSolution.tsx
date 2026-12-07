@@ -19,7 +19,7 @@ const solutions = [
 
 export default function ProblemSolution() {
   return (
-    <section id="problem-solution" className="relative overflow-hidden border-t border-white/5 py-28 lg:py-36">
+    <section id="problem-solution" className="relative overflow-hidden border-t border-brand-900/8 py-28 lg:py-36">
       <ParallaxLayer speed={30}>
         <GradientBlobs variant="section" />
       </ParallaxLayer>

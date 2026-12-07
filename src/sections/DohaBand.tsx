@@ -3,7 +3,7 @@ import dohaSkyline from '../assets/doha-skyline-ai.jpg'
 
 export default function DohaBand() {
   return (
-    <section className="relative isolate h-[46vh] min-h-[340px] overflow-hidden border-t border-white/5">
+    <section className="relative isolate h-[46vh] min-h-[340px] overflow-hidden border-t border-brand-900/8">
       <img
         src={dohaSkyline}
         alt="Stylized Doha skyline at night, city lights along the corniche"

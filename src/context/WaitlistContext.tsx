@@ -1,33 +1,27 @@
-import { createContext, useCallback, useContext, useMemo, useState } from 'react'
+import { createContext, useCallback, useContext, useMemo } from 'react'
 import type { ReactNode } from 'react'
+import { useNavigate } from 'react-router-dom'
 
+/*
+ * The site launched with a waitlist modal. Now that real accounts exist, every
+ * "register" CTA routes into the sign-up flow instead — the hook name is kept so
+ * existing sections keep working unchanged.
+ */
 export type WaitlistRole = 'investor' | 'sme'
 
 interface WaitlistContextValue {
-  isOpen: boolean
-  defaultRole: WaitlistRole
   openWaitlist: (role?: WaitlistRole) => void
-  closeWaitlist: () => void
 }
 
 const WaitlistContext = createContext<WaitlistContextValue | null>(null)
 
 export function WaitlistProvider({ children }: { children: ReactNode }) {
-  const [isOpen, setIsOpen] = useState(false)
-  const [defaultRole, setDefaultRole] = useState<WaitlistRole>('investor')
-
-  const openWaitlist = useCallback((role: WaitlistRole = 'investor') => {
-    setDefaultRole(role)
-    setIsOpen(true)
-  }, [])
-
-  const closeWaitlist = useCallback(() => setIsOpen(false), [])
-
-  const value = useMemo(
-    () => ({ isOpen, defaultRole, openWaitlist, closeWaitlist }),
-    [isOpen, defaultRole, openWaitlist, closeWaitlist],
+  const navigate = useNavigate()
+  const openWaitlist = useCallback(
+    (role?: WaitlistRole) => navigate(role ? `/signup?role=${role === 'sme' ? 'startup' : 'investor'}` : '/signup'),
+    [navigate],
   )
-
+  const value = useMemo(() => ({ openWaitlist }), [openWaitlist])
   return <WaitlistContext.Provider value={value}>{children}</WaitlistContext.Provider>
 }
 

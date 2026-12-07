@@ -1,4 +1,3 @@
-import { lazy, Suspense } from 'react'
 import { motion } from 'motion/react'
 import { ArrowRight } from 'lucide-react'
 import GradientBlobs from '../components/GradientBlobs'
@@ -8,8 +7,6 @@ import MagneticButton from '../components/MagneticButton'
 import ParallaxLayer from '../components/ParallaxLayer'
 import HeroDashboard from './HeroDashboard'
 import { useWaitlist } from '../context/WaitlistContext'
-
-const AmbientEarth = lazy(() => import('../components/globe/AmbientEarth'))
 
 export default function Hero() {
   const { openWaitlist } = useWaitlist()
@@ -25,14 +22,6 @@ export default function Hero() {
       <ParallaxLayer speed={30} className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[280px] w-full lg:h-[340px]">
         <BuildingSkyline className="h-full w-full opacity-60" />
       </ParallaxLayer>
-
-      {/* ambient earth, full-bleed across the top — the first thing seen */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[62vh] min-h-[440px] opacity-90">
-        <Suspense fallback={null}>
-          <AmbientEarth className="h-full w-full" />
-        </Suspense>
-        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-navy-950 via-navy-950/40 to-transparent" />
-      </div>
 
       <div className="relative mx-auto max-w-5xl px-6 lg:px-10">
         <motion.div
@@ -82,14 +71,14 @@ export default function Hero() {
           >
             <MagneticButton
               onClick={() => openWaitlist('investor')}
-              className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-gold-500 to-gold-300 px-6 py-3.5 text-sm font-semibold text-navy-950 shadow-lg shadow-gold-500/20"
+              className="group inline-flex items-center gap-2 rounded-full btn-primary px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand-700/20"
             >
               Register as an investor
               <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
             </MagneticButton>
             <MagneticButton
               onClick={() => openWaitlist('sme')}
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3.5 text-sm font-semibold text-smoke-100 transition-colors hover:border-blue-300/50 hover:text-blue-200"
+              className="inline-flex items-center gap-2 rounded-full border border-brand-900/16 px-6 py-3.5 text-sm font-semibold text-smoke-100 transition-colors hover:border-blue-300/50 hover:text-blue-200"
               strength={0.25}
             >
               Register your SME
@@ -105,7 +94,7 @@ export default function Hero() {
             {['Agritech', 'Local SMEs', 'Community & charity', 'Marine support'].map((tag) => (
               <span
                 key={tag}
-                className="rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs text-smoke-100/80"
+                className="rounded-full border border-brand-900/12 bg-white/70 px-3.5 py-1.5 text-xs text-smoke-100/80"
               >
                 {tag}
               </span>

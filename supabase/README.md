@@ -40,3 +40,18 @@ Dashboard → **Table Editor** → `waitlist_signups`. Every submission (name, c
 ## What happens if you skip this
 
 The form still works without these steps — it just logs the submission to the browser console instead of saving it anywhere, and tells the user their submission couldn't be saved right now. Nothing crashes, but you won't capture real signups until the keys are in place.
+
+## Platform tables (accounts, startup listings, expressions of interest)
+
+Until the keys above are set, the site runs in **demo mode**: accounts and listings live only in
+the visitor's browser, seeded with ten fictional startups. To switch to real data:
+
+1. In the SQL Editor, run [`supabase/platform_schema.sql`](./platform_schema.sql). It creates
+   `profiles`, `startups`, `startup_contacts`, `interests` and `saved_startups`, all with Row Level
+   Security: published listings are public, founder contact details are only readable by investors
+   who have expressed interest, and only admins can publish a listing or set its Shariah status.
+2. Add the two keys to `.env.local` (step 4 above) and restart `npm run dev`.
+3. Sign up on the site with your own email, then make yourself an admin in the SQL Editor:
+   `update public.profiles set role = 'admin' where email = 'you@example.com';`
+4. Optional: under **Authentication → URL Configuration**, set the Site URL to your domain so
+   confirmation emails link back to `/login`.

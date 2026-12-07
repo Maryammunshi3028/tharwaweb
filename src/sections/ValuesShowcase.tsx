@@ -64,7 +64,7 @@ export default function ValuesShowcase() {
   const active_pillar = pillars[active]
 
   return (
-    <section className="relative overflow-hidden border-t border-white/5 py-28 lg:py-36">
+    <section className="relative overflow-hidden border-t border-brand-900/8 py-28 lg:py-36">
       <ParallaxLayer speed={35}>
         <GradientBlobs variant="section" />
       </ParallaxLayer>
@@ -118,8 +118,8 @@ export default function ValuesShowcase() {
                       style={{ transform: `rotateY(${-angle + active * (360 / pillars.length)}deg)` }}
                       className={`grid h-full w-full place-items-center rounded-3xl border transition-all duration-500 ${
                         isActive
-                          ? 'border-gold-400/50 bg-gradient-to-br from-navy-700 to-navy-900 shadow-2xl shadow-gold-500/10'
-                          : 'border-white/8 bg-navy-900/70 opacity-50'
+                          ? 'border-gold-400/50 bg-gradient-to-br from-navy-700 to-navy-900 shadow-2xl shadow-brand-700/20'
+                          : 'border-brand-900/10 bg-navy-900/70 opacity-50'
                       }`}
                     >
                       <Icon size={30} className={isActive ? 'text-gold-300' : 'text-smoke-300'} />
@@ -143,7 +143,7 @@ export default function ValuesShowcase() {
                 <p dir="rtl" className="font-display text-3xl text-gold-300">
                   {active_pillar.arabic}
                 </p>
-                <h3 className="mt-3 text-2xl font-semibold text-[#f3f1ea]">{active_pillar.name}</h3>
+                <h3 className="mt-3 text-2xl font-semibold text-ink">{active_pillar.name}</h3>
                 <p className="mt-1 text-sm uppercase tracking-[0.1em] text-blue-300">
                   {active_pillar.label}
                 </p>
@@ -161,7 +161,7 @@ export default function ValuesShowcase() {
                   onClick={() => setActive(i)}
                   aria-label={`Show ${pillar.name}`}
                   className={`h-1.5 rounded-full transition-all ${
-                    i === active ? 'w-8 bg-gold-400' : 'w-3 bg-white/15'
+                    i === active ? 'w-8 bg-gold-400' : 'w-3 bg-white/85'
                   }`}
                 />
               ))}

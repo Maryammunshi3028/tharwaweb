@@ -8,12 +8,12 @@ export default function BuildingSkyline({ className = '' }: { className?: string
     >
       <defs>
         <linearGradient id="skyline-fill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#1d2c52" stopOpacity="0.9" />
-          <stop offset="100%" stopColor="#070b16" stopOpacity="0.95" />
+          <stop offset="0%" stopColor="#c6d3f1" stopOpacity="0.7" />
+          <stop offset="100%" stopColor="#e4ebf9" stopOpacity="0.2" />
         </linearGradient>
         <linearGradient id="skyline-glow" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#c9a15a" stopOpacity="0.5" />
-          <stop offset="100%" stopColor="#c9a15a" stopOpacity="0" />
+          <stop offset="0%" stopColor="#b8992f" stopOpacity="0.5" />
+          <stop offset="100%" stopColor="#b8992f" stopOpacity="0" />
         </linearGradient>
       </defs>
 
@@ -47,7 +47,7 @@ export default function BuildingSkyline({ className = '' }: { className?: string
             y={50 + row * 28}
             width="6"
             height="10"
-            fill="#5f93e0"
+            fill="#3a5699"
             opacity={0.35}
           />
         )),

@@ -80,7 +80,7 @@ export default function About() {
 
         <div className="mx-auto max-w-4xl px-6 lg:px-10">
           <div ref={timelineRef} className="relative">
-            <div className="absolute left-6 top-2 bottom-2 w-px bg-white/8 lg:left-1/2" />
+            <div className="absolute left-6 top-2 bottom-2 w-px bg-white/75 lg:left-1/2" />
             <motion.div
               className="absolute left-6 top-2 w-px bg-gradient-to-b from-gold-400 to-blue-400 lg:left-1/2"
               style={{ height: lineHeight }}
@@ -94,11 +94,11 @@ export default function About() {
                       i % 2 === 1 ? 'lg:flex-row-reverse' : ''
                     }`}
                   >
-                    <div className="absolute left-0 top-0 grid h-12 w-12 place-items-center rounded-2xl border border-gold-400/40 bg-navy-900 text-gold-300 shadow-lg shadow-gold-500/20 lg:static lg:mx-auto lg:shrink-0">
+                    <div className="absolute left-0 top-0 grid h-12 w-12 place-items-center rounded-2xl border border-gold-400/40 bg-navy-900 text-gold-300 shadow-lg shadow-brand-700/20 lg:static lg:mx-auto lg:shrink-0">
                       <step.icon size={20} />
                     </div>
                     <div className="gradient-card glow-ambient flex-1 rounded-2xl p-6 lg:p-7">
-                      <h3 className="text-xl font-semibold text-[#f3f1ea]">{step.title}</h3>
+                      <h3 className="text-xl font-semibold text-ink">{step.title}</h3>
                       <p className="mt-2 text-sm leading-relaxed text-smoke-300">{step.copy}</p>
                     </div>
                     <div className="hidden flex-1 lg:block" />
@@ -115,7 +115,7 @@ export default function About() {
                     <p className="text-xs font-semibold uppercase tracking-[0.12em] text-blue-300">
                       What's next
                     </p>
-                    <h3 className="mt-2 text-xl font-semibold text-[#f3f1ea]">More milestones ahead</h3>
+                    <h3 className="mt-2 text-xl font-semibold text-ink">More milestones ahead</h3>
                     <p className="mt-2 text-sm leading-relaxed text-smoke-300">
                       Progressing through the QCB regulatory sandbox and expanding the same model
                       across the GCC — Qatar first, region next.
@@ -129,7 +129,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden border-t border-white/5 py-24 lg:py-32">
+      <section className="relative overflow-hidden border-t border-brand-900/8 py-24 lg:py-32">
         <ParallaxLayer speed={25}>
           <GradientBlobs variant="vivid" />
         </ParallaxLayer>
@@ -151,7 +151,7 @@ export default function About() {
                   <span className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-blue-400/20 to-blue-500/5 text-blue-300">
                     <member.icon size={20} />
                   </span>
-                  <h3 className="mt-5 text-lg font-semibold text-[#f3f1ea]">{member.name}</h3>
+                  <h3 className="mt-5 text-lg font-semibold text-ink">{member.name}</h3>
                   <p className="mt-1 text-sm font-medium text-gold-300">{member.role}</p>
                   <p className="mt-3 text-sm leading-relaxed text-smoke-300">{member.bio}</p>
                 </div>
