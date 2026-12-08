@@ -2,14 +2,70 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/src/assets/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="TharwaQa — the Sharia-first platform connecting Qatar's local SMEs with the investors ready to back them, guided by Maqasid al-Shariah." />
-    <meta name="theme-color" content="#070b16" />
-    <title>TharwaQa — Connecting Qatar's SMEs with investors</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <meta name="theme-color" content="#e6edfa" />
+
+    <!--seo:start  (rewritten per page by scripts/seo-build.mjs at build time) -->
+    <title>TharwaQa – Back Qatar's Startups, the Halal Way</title>
+    <meta name="description" content="Discover Shariah-screened Qatari startups, filter them by UN SDGs and Maqasid al-Shariah, and connect directly with founders. No funds held, no jargon." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://tharwaqa.com/" />
+    <meta property="og:title" content="TharwaQa – Back Qatar's Startups, the Halal Way" />
+    <meta property="og:description" content="Discover Shariah-screened Qatari startups, filter them by UN SDGs and Maqasid al-Shariah, and connect directly with founders. No funds held, no jargon." />
+    <meta property="og:url" content="https://tharwaqa.com/" />
+    <meta property="og:image" content="https://tharwaqa.com/og-image.png" />
+    <meta name="twitter:title" content="TharwaQa – Back Qatar's Startups, the Halal Way" />
+    <meta name="twitter:description" content="Discover Shariah-screened Qatari startups, filter them by UN SDGs and Maqasid al-Shariah, and connect directly with founders. No funds held, no jargon." />
+    <meta name="twitter:image" content="https://tharwaqa.com/og-image.png" />
+    <!--seo:end-->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="TharwaQa" />
+    <meta property="og:locale" content="en_QA" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Tells Google who TharwaQa is (brand name, logo, contact) and that the site is one entity. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://tharwaqa.com/#organization",
+            "name": "TharwaQa",
+            "alternateName": ["Tharwa Qa", "Tharwa"],
+            "url": "https://tharwaqa.com/",
+            "logo": "https://tharwaqa.com/favicon.png",
+            "email": "tharwacapitalreach@gmail.com",
+            "description": "Sharia-first platform connecting Qatar's local startups and SMEs with ethical investors, guided by Maqasid al-Shariah and the UN SDGs.",
+            "areaServed": "QA",
+            "address": { "@type": "PostalAddress", "addressLocality": "Doha", "addressCountry": "QA" },
+            "sameAs": []
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://tharwaqa.com/#website",
+            "url": "https://tharwaqa.com/",
+            "name": "TharwaQa",
+            "alternateName": "Tharwa Qa",
+            "publisher": { "@id": "https://tharwaqa.com/#organization" }
+          }
+        ]
+      }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=DM+Sans:opsz,wght@9..40,300..700&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--prerender--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -1,4 +1,9 @@
+# TharwaQa — public pages are open to search engines; signed-in areas are not.
 User-agent: *
 Allow: /
+Disallow: /dashboard
+Disallow: /startup/
+Disallow: /admin
+Disallow: /onboarding
 
 Sitemap: https://tharwaqa.com/sitemap.xml

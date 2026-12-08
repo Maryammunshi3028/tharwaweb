@@ -27,6 +27,7 @@ import {
   StartupListingPage,
 } from './pages/dashboard/misc'
 import NotFound from './pages/NotFound'
+import RouteSeo from './seo/RouteSeo'
 import AdminOverview from './pages/admin/AdminOverview'
 import AdminStartups from './pages/admin/AdminStartups'
 import AdminStartupEditor from './pages/admin/AdminStartupEditor'
@@ -37,6 +38,7 @@ function App() {
     <>
       <IntroSplash />
       <ScrollToTop />
+      <RouteSeo />
       <Routes>
         {/* Public marketing site + directory */}
         <Route element={<Layout />}>

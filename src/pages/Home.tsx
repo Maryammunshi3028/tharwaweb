@@ -5,7 +5,6 @@ import {
   ArrowDown,
   ArrowRight,
   BadgeCheck,
-  Eye,
   GraduationCap,
   HandCoins,
   Handshake,
@@ -51,8 +50,9 @@ export default function Home() {
   return (
     <>
       <Hero startups={startups} onExplore={scrollToExplore} onOpen={setQuick} />
-      <StandFor />
+      <Marquee />
       <Explore ref={exploreRef} startups={startups} onOpen={setQuick} maqasid={maqasidFilter} setMaqasid={setMaqasidFilter} />
+      <StandFor />
       <MaqasidBand
         startups={startups}
         onPick={(k) => {
@@ -71,64 +71,61 @@ export default function Home() {
 /* ------------------------------------------------------------------ */
 
 function Hero({ startups, onExplore, onOpen }: { startups: Startup[] | null; onExplore: () => void; onOpen: (s: Startup) => void }) {
-  const featured = useMemo(() => (startups ?? []).filter((s) => s.featured).concat((startups ?? []).filter((s) => !s.featured)).slice(0, 5), [startups])
-  const [i, setI] = useState(0)
-  useEffect(() => {
-    if (featured.length < 2) return
-    const t = setInterval(() => setI((x) => (x + 1) % featured.length), 4200)
-    return () => clearInterval(t)
-  }, [featured.length])
-  const current = featured[i]
-  const connect = useConnect()
-
   const live = startups?.length ?? 0
   const avgHalal = live ? Math.round(startups!.reduce((s, x) => s + halalScore(x), 0) / live) : 0
   const sdgCount = new Set((startups ?? []).flatMap((s) => s.sdgs)).size
 
   return (
-    <section className="relative isolate overflow-hidden pt-28 pb-16 lg:pt-36 lg:pb-24">
+    <section className="relative isolate overflow-hidden pt-28 pb-10 lg:pt-32 lg:pb-16">
       <div className="mesh-bg absolute inset-0 -z-20" />
       <GradientBlobs variant="hero" />
-      <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 lg:grid-cols-[1.1fr_1fr] lg:px-10">
+      <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-[1.15fr_1fr] lg:px-10">
         <div>
           <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-2 rounded-full border border-gold-500/30 bg-white/70 px-4 py-1.5 text-xs font-medium text-gold-700"
+            initial={{ opacity: 0, y: 10, rotate: -3 }}
+            animate={{ opacity: 1, y: 0, rotate: -2 }}
+            className="sticker bg-white text-sm text-ink"
           >
-            <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" /> {live || '—'} startups live in Qatar right now
+            <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-emerald-500" /> {live || '—'} startups live in Qatar
           </motion.p>
+
           <motion.h1
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-6 text-5xl leading-[1.04] font-light tracking-tight text-ink sm:text-6xl lg:text-7xl"
+            className="mt-7 font-display text-[3.4rem] leading-[0.95] font-extrabold tracking-[-0.04em] text-ink sm:text-7xl lg:text-[5.6rem]"
           >
-            Back the startups building Qatar, <span className="shimmer-text font-semibold">the halal way.</span>
+            Back bold ideas.
+            <br />
+            Keep it <span className="hl text-brand-800">halal.</span>
+            <br />
+            Move <span className="hl text-brand-800" style={{ ['--hl' as string]: '#c6d3f1' }}>Qatar.</span>
           </motion.h1>
+
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-6 max-w-xl text-lg leading-relaxed text-smoke-300"
+            className="mt-7 max-w-xl text-lg leading-relaxed text-smoke-100"
           >
-            TharwaQa is where local founders and ethical investors find each other. Every startup is Shariah-checked, tagged with
-            the SDGs it moves and the Maqasid it serves — so you can see what your money would actually do before you connect.
+            Discover real Qatari startups, see <b className="text-ink">exactly how halal</b> they are, which <b className="text-ink">SDGs</b> they push and which{' '}
+            <b className="text-ink">Maqasid</b> they protect — then meet the founders in one tap. No suits. No jargon. No money changing hands here.
           </motion.p>
+
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             className="mt-8 flex flex-wrap items-center gap-3"
           >
-            <button type="button" onClick={onExplore} className="btn-primary inline-flex items-center gap-2 rounded-full px-7 py-4 text-sm font-semibold">
-              Explore startups <ArrowDown size={16} />
+            <button type="button" onClick={onExplore} className="btn-primary inline-flex items-center gap-2 rounded-full px-8 py-4 font-display text-base font-bold">
+              Show me the startups <ArrowDown size={18} />
             </button>
-            <Link to="/signup" className="btn-gold inline-flex items-center gap-2 rounded-full px-7 py-4 text-sm font-semibold">
-              <UserPlus size={16} /> Register
+            <Link to="/signup" className="btn-gold inline-flex items-center gap-2 rounded-full px-7 py-4 font-display text-base font-bold">
+              <UserPlus size={18} /> Register
             </Link>
-            <Link to="/signup?role=startup" className="px-2 text-sm font-medium text-brand-700 hover:underline">
-              Got a startup? List it →
+            <Link to="/signup?role=startup" className="px-2 text-sm font-semibold text-brand-700 underline decoration-2 underline-offset-4 hover:text-brand-900">
+              Got a startup? List it
             </Link>
           </motion.div>
 
@@ -136,119 +133,177 @@ function Hero({ startups, onExplore, onOpen }: { startups: Startup[] | null; onE
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.45 }}
-            className="mt-12 grid max-w-xl grid-cols-4 gap-3"
+            className="mt-10 flex flex-wrap gap-x-8 gap-y-4"
           >
             {[
-              [String(live || '—'), 'startups live'],
+              [String(live || '—'), 'startups'],
               [avgHalal ? String(avgHalal) : '—', 'avg halal score'],
               [String(sdgCount || '—'), 'SDGs covered'],
-              ['5', 'Maqasid screened'],
+              ['5', 'Maqasid'],
             ].map(([v, l]) => (
-              <div key={l} className="rounded-2xl bg-white/60 px-3 py-3 text-center backdrop-blur">
+              <div key={l}>
                 <dt className="sr-only">{l}</dt>
-                <dd className="font-numeric text-2xl font-light text-ink">{v}</dd>
-                <p className="text-[11px] leading-tight text-smoke-300">{l}</p>
+                <dd className="font-display text-4xl font-extrabold tracking-tight text-ink">{v}</dd>
+                <p className="text-xs font-medium uppercase tracking-wider text-smoke-300">{l}</p>
               </div>
             ))}
           </motion.dl>
         </div>
 
-        {/* Live preview stack, in the style of the app */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.2, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="relative mx-auto w-full max-w-md lg:max-w-none"
-        >
-          <div className="frost-card rounded-[2rem] p-5">
-            <div className="flex items-center justify-between">
-              <p className="text-sm font-light text-ink">
-                Trending <b className="font-semibold text-brand-800">now</b>
-              </p>
-              <div className="flex gap-1">
-                {featured.map((f, k) => (
-                  <button
-                    key={f.id}
-                    type="button"
-                    onClick={() => setI(k)}
-                    aria-label={`Show ${f.name}`}
-                    className={`h-1.5 rounded-full transition-all ${k === i ? 'w-6 bg-brand-700' : 'w-1.5 bg-brand-900/15'}`}
-                  />
-                ))}
-              </div>
-            </div>
-            <div className="relative mt-4 h-[330px] overflow-hidden rounded-3xl">
-              {!current ? (
-                <div className="grid h-full place-items-center text-brand-700">
-                  <Spinner className="h-6 w-6" />
-                </div>
-              ) : (
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={current.id}
-                    initial={{ opacity: 0, x: 40 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -40 }}
-                    transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                    className="absolute inset-0 flex flex-col overflow-hidden rounded-3xl bg-white"
-                  >
-                    <button type="button" onClick={() => onOpen(current)} className="text-left">
-                      <div className="relative h-36 overflow-hidden">
-                        <HeroCover startup={current} />
-                      </div>
-                    </button>
-                    <div className="flex flex-1 flex-col p-5">
-                      <div className="relative z-10 -mt-12 flex items-end justify-between">
-                        <Logo name={current.name} sector={current.sector} size={52} />
-                        <span className="rounded-full bg-brand-700 px-3 py-1.5 text-xs font-semibold text-white shadow-lg">Halal {halalScore(current)}</span>
-                      </div>
-                      <p className="mt-3 text-xl font-semibold text-ink">{current.name}</p>
-                      <p className="mt-1 line-clamp-2 text-sm text-smoke-300">{current.tagline}</p>
-                      <div className="mt-3 flex gap-1.5">
-                        {current.sdgs.map((g) => (
-                          <SdgBadge key={g} id={g} />
-                        ))}
-                      </div>
-                      <div className="mt-auto flex gap-2 pt-4">
-                        <button type="button" onClick={() => connect(current)} className="btn-primary flex-1 rounded-full py-2.5 text-sm font-semibold">
-                          Connect now
-                        </button>
-                        <button type="button" onClick={() => onOpen(current)} className="btn-ghost rounded-full px-4 py-2.5 text-sm font-medium">
-                          <Eye size={15} />
-                          <span className="sr-only">Quick view</span>
-                        </button>
-                      </div>
-                    </div>
-                  </motion.div>
-                </AnimatePresence>
-              )}
-            </div>
-          </div>
-
-          {/* floating chips */}
-          <motion.div
-            animate={{ y: [0, -8, 0] }}
-            transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-            className="frost-card absolute -bottom-8 -left-6 hidden w-44 rounded-2xl p-4 sm:block lg:-left-14"
-          >
-            <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-smoke-500">Impact tracker</p>
-            <p className="mt-2 font-numeric text-3xl font-light text-ink">105+</p>
-            <p className="text-xs text-smoke-300">homes delivered by one listing alone</p>
-          </motion.div>
-          <motion.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
-            className="frost-card absolute -right-4 -top-8 hidden items-center gap-3 rounded-2xl p-3 pr-5 sm:flex lg:-right-10"
-          >
-            <Ring value={98} size={48} stroke={5} color="#b8992f" label="98" />
-            <div>
-              <p className="text-xs font-semibold text-ink">Shariah checked</p>
-              <p className="text-[11px] text-smoke-300">real ratios, not a badge</p>
-            </div>
-          </motion.div>
-        </motion.div>
+        <HeroPhone startups={startups} onOpen={onOpen} />
       </div>
     </section>
+  )
+}
+
+const bubbleColors = ['#E5243B', '#26BDE2', '#FCC30B', '#4C9F38', '#DD1367', '#0A97D9', '#FD6925', '#56C02B']
+
+function HeroPhone({ startups, onOpen }: { startups: Startup[] | null; onOpen: (s: Startup) => void }) {
+  const featured = useMemo(
+    () => (startups ?? []).filter((s) => s.featured).concat((startups ?? []).filter((s) => !s.featured)).slice(0, 6),
+    [startups],
+  )
+  const [i, setI] = useState(0)
+  useEffect(() => {
+    if (featured.length < 2) return
+    const t = setInterval(() => setI((x) => (x + 1) % featured.length), 3600)
+    return () => clearInterval(t)
+  }, [featured.length])
+  const current = featured[i]
+  const connect = useConnect()
+
+  return (
+    <div className="relative mx-auto h-[640px] w-full max-w-[520px]">
+      {/* SDG-coloured bubbles */}
+      {bubbleColors.map((c, k) => (
+        <motion.span
+          key={c}
+          aria-hidden
+          className="absolute rounded-full"
+          style={{
+            background: c,
+            width: [46, 22, 64, 18, 30, 54, 14, 26][k],
+            height: [46, 22, 64, 18, 30, 54, 14, 26][k],
+            left: ['4%', '18%', '82%', '90%', '8%', '72%', '48%', '30%'][k],
+            top: ['12%', '78%', '8%', '46%', '56%', '84%', '2%', '94%'][k],
+            opacity: 0.85,
+          }}
+          animate={{ y: [0, k % 2 ? 14 : -14, 0] }}
+          transition={{ duration: 4 + k * 0.6, repeat: Infinity, ease: 'easeInOut' }}
+        />
+      ))}
+
+      {/* the phone */}
+      <motion.div
+        initial={{ opacity: 0, y: 40, rotate: 0 }}
+        animate={{ opacity: 1, y: 0, rotate: -5 }}
+        transition={{ delay: 0.15, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+        className="absolute left-1/2 top-1/2 h-[580px] w-[290px] -translate-x-1/2 -translate-y-1/2 rounded-[3rem] bg-[#14214a] p-3 shadow-[0_40px_80px_-30px_rgba(20,33,74,0.7)]"
+      >
+        <div className="relative h-full w-full overflow-hidden rounded-[2.4rem]" style={{ background: 'linear-gradient(160deg,#e6edfa 0%,#f5f7fc 45%,#f5ecd2 100%)' }}>
+          <div className="absolute left-1/2 top-2 z-20 h-6 w-24 -translate-x-1/2 rounded-full bg-[#14214a]" />
+          <div className="flex items-center justify-between px-5 pt-10">
+            <p className="text-sm text-ink">
+              Hi, <b className="font-display font-extrabold">there</b>
+            </p>
+            <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold text-brand-700 shadow-sm">Halal ✓</span>
+          </div>
+          <p className="mt-3 px-5 font-display text-lg leading-tight font-extrabold text-ink">Trending in Doha</p>
+
+          <div className="relative mx-4 mt-3 h-[300px]">
+            {!current ? (
+              <div className="grid h-full place-items-center text-brand-700">
+                <Spinner className="h-6 w-6" />
+              </div>
+            ) : (
+              <AnimatePresence mode="popLayout">
+                <motion.div
+                  key={current.id}
+                  initial={{ opacity: 0, x: 60, rotate: 4 }}
+                  animate={{ opacity: 1, x: 0, rotate: 0 }}
+                  exit={{ opacity: 0, x: -60, rotate: -4 }}
+                  transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                  className="absolute inset-0 flex flex-col overflow-hidden rounded-3xl bg-white shadow-lg"
+                >
+                  <button type="button" onClick={() => onOpen(current)} className="block h-28 text-left" aria-label={`Quick view of ${current.name}`}>
+                    <HeroCover startup={current} />
+                  </button>
+                  <div className="flex flex-1 flex-col p-4">
+                    <div className="relative z-10 -mt-10 flex items-end justify-between">
+                      <Logo name={current.name} sector={current.sector} size={44} />
+                      <span className="rounded-full bg-brand-700 px-2.5 py-1 text-[11px] font-bold text-white">Halal {halalScore(current)}</span>
+                    </div>
+                    <p className="mt-2 font-display text-lg font-extrabold leading-tight text-ink">{current.name}</p>
+                    <p className="mt-1 line-clamp-2 text-xs text-smoke-300">{current.tagline}</p>
+                    <div className="mt-2 flex gap-1">
+                      {current.sdgs.map((g) => (
+                        <SdgBadge key={g} id={g} />
+                      ))}
+                    </div>
+                    <button type="button" onClick={() => connect(current)} className="btn-primary mt-auto rounded-full py-2.5 text-sm font-bold">
+                      Connect now
+                    </button>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            )}
+          </div>
+
+          <div className="mt-4 flex justify-center gap-1">
+            {featured.map((f, k) => (
+              <button
+                key={f.id}
+                type="button"
+                onClick={() => setI(k)}
+                aria-label={`Show ${f.name}`}
+                className={`h-1.5 rounded-full transition-all ${k === i ? 'w-6 bg-brand-700' : 'w-1.5 bg-brand-900/20'}`}
+              />
+            ))}
+          </div>
+
+          <div className="mx-4 mt-4 grid grid-cols-5 gap-1.5">
+            {MAQASID.map((m) => (
+              <div key={m.key} className="rounded-xl px-1 py-2 text-center text-[9px] font-semibold leading-tight text-white" style={{ background: 'linear-gradient(170deg,#2b3247,#6b7088)' }}>
+                {m.short}
+              </div>
+            ))}
+          </div>
+        </div>
+      </motion.div>
+
+      {/* sticker bubbles */}
+      <Sticker className="left-0 top-[14%] bg-[#e8d696] text-ink" rotate={-9} delay={0.6}>
+        Maqasid Shariah!
+      </Sticker>
+      <Sticker className="right-0 top-[38%] bg-white text-ink" rotate={7} delay={0.75}>
+        <span className="flex -space-x-1">
+          {['#E5243B', '#4C9F38', '#26BDE2'].map((c) => (
+            <span key={c} className="h-3.5 w-3.5 rounded-full ring-2 ring-white" style={{ background: c }} />
+          ))}
+        </span>
+        Work with SDGs!
+      </Sticker>
+      <Sticker className="bottom-[16%] left-[2%] bg-[#2d4785] text-white" rotate={-4} delay={0.9}>
+        <ShieldCheck size={16} /> Halal-checked
+      </Sticker>
+      <Sticker className="bottom-[6%] right-[4%] bg-emerald-400 text-ink" rotate={5} delay={1.05}>
+        1 tap to connect →
+      </Sticker>
+    </div>
+  )
+}
+
+function Sticker({ children, className, rotate, delay }: { children: React.ReactNode; className: string; rotate: number; delay: number }) {
+  return (
+    <motion.span
+      initial={{ opacity: 0, scale: 0.6, rotate: 0 }}
+      animate={{ opacity: 1, scale: 1, rotate }}
+      whileHover={{ scale: 1.08, rotate: 0 }}
+      transition={{ delay, type: 'spring', stiffness: 260, damping: 16 }}
+      className={`sticker absolute z-30 ${className}`}
+    >
+      {children}
+    </motion.span>
   )
 }
 
@@ -257,6 +312,22 @@ function HeroCover({ startup }: { startup: Startup }) {
     <StartupCover sector={startup.sector} name={startup.name} className="pointer-events-none h-full w-full">
       <span className="absolute left-4 top-4 rounded-full bg-white/25 px-2.5 py-1 text-[11px] text-white backdrop-blur">{startup.sector}</span>
     </StartupCover>
+  )
+}
+
+function Marquee() {
+  const items = ['Halal-checked', 'SDG-powered', 'Maqasid-first', 'Local founders', 'Student-friendly', 'Zero riba', 'Real impact', 'Connect in one tap']
+  const row = [...items, ...items]
+  return (
+    <div className="relative -rotate-1 overflow-hidden border-y-2 border-[#14214a] bg-[#14214a] py-3">
+      <div className="marquee">
+        {row.map((t, k) => (
+          <span key={k} className="flex items-center gap-6 pr-6 font-display text-xl font-extrabold tracking-tight whitespace-nowrap text-white">
+            {t} <span className="text-[#e8d696]">✦</span>
+          </span>
+        ))}
+      </div>
+    </div>
   )
 }
 
@@ -274,8 +345,8 @@ function StandFor() {
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <Reveal className="max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold-600">What we stand for</p>
-          <h2 className="mt-3 text-4xl font-light text-ink lg:text-5xl">
-            Investing that matches your <b className="font-semibold text-brand-800">values</b>, not just your wallet.
+          <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-ink lg:text-6xl">
+            Investing that matches your <b className="hl font-extrabold text-brand-800">values</b>, not just your wallet.
           </h2>
         </Reveal>
         <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
@@ -430,8 +501,8 @@ function Explore({ startups, onOpen, maqasid, setMaqasid, ref }: ExploreProps) {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold-600">Live on TharwaQa</p>
-            <h2 className="mt-3 text-4xl font-light text-ink lg:text-5xl">
-              Startups you can <b className="font-semibold text-brand-800">connect with today</b>
+            <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-ink lg:text-6xl">
+              Startups you can <b className="hl font-extrabold text-brand-800">connect with today</b>
             </h2>
             <p className="mt-3 max-w-2xl text-smoke-300">
               Tap any startup for the full story — what they do, why it’s halal, what impact it makes — then hit <b className="text-ink">Connect now</b>.
@@ -556,8 +627,8 @@ function MaqasidBand({ startups, onPick }: { startups: Startup[] | null; onPick:
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <Reveal className="max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold-600">The five Maqasid</p>
-          <h2 className="mt-3 text-4xl font-light text-ink lg:text-5xl">
-            Choose according to <b className="font-semibold text-brand-800">Maqasid al-Shariah</b>
+          <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-ink lg:text-6xl">
+            Choose according to <b className="hl font-extrabold text-brand-800">Maqasid al-Shariah</b>
           </h2>
           <p className="mt-3 text-smoke-300">
             The higher goals of Islamic law — protecting faith, life, mind, family and wealth. Every startup is scored on all five. Tap one to see who fits.
@@ -625,8 +696,8 @@ function HowItWorks() {
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <Reveal className="max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold-600">How it works</p>
-          <h2 className="mt-3 text-4xl font-light text-ink lg:text-5xl">
-            Three steps. <b className="font-semibold text-brand-800">Zero jargon.</b>
+          <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-ink lg:text-6xl">
+            Three steps. <b className="hl font-extrabold text-brand-800">Zero jargon.</b>
           </h2>
         </Reveal>
         <div className="mt-10 grid gap-6 lg:grid-cols-2">
@@ -675,8 +746,8 @@ function HalalCheck() {
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-2 lg:px-10">
         <Reveal>
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold-600">How we check halal</p>
-          <h2 className="mt-3 text-4xl font-light text-ink lg:text-5xl">
-            Halal is a <b className="font-semibold text-brand-800">ratio</b>, not a sticker.
+          <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-ink lg:text-6xl">
+            Halal is a <b className="hl font-extrabold text-brand-800">ratio</b>, not a sticker.
           </h2>
           <p className="mt-4 leading-relaxed text-smoke-300">
             Every startup is measured against AAOIFI-style thresholds, then reviewed by our Shariah Board. If a tiny slice of income
@@ -716,7 +787,7 @@ function FinalCta() {
           <div className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-[#e8d696]/30 blur-3xl" />
           <div className="relative grid items-center gap-10 lg:grid-cols-[1.3fr_1fr]">
             <div>
-              <h2 className="text-4xl font-light text-white lg:text-5xl">
+              <h2 className="font-display text-4xl font-bold tracking-tight text-white lg:text-6xl">
                 Your money, your values, <b className="font-semibold">your call.</b>
               </h2>
               <p className="mt-4 max-w-lg text-white/80">

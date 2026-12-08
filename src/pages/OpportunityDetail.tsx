@@ -22,7 +22,8 @@ import {
 } from 'lucide-react'
 import { api } from '../lib/api'
 import { useAuth } from '../context/AuthContext'
-import { useDocumentTitle, useSaved } from '../lib/hooks'
+import { useSaved } from '../lib/hooks'
+import { startupSeo, useSeo } from '../seo/seo'
 import { halalScore, matchStartup, THRESHOLDS } from '../lib/matching'
 import {
   CONTRACTS,
@@ -52,7 +53,7 @@ export default function OpportunityDetail() {
   const [eoiOpen, setEoiOpen] = useState(false)
   const [params, setParams] = useSearchParams()
   const wantsConnect = params.get('connect') === '1'
-  useDocumentTitle(startup?.name ?? 'Opportunity')
+  useSeo(startup ? startupSeo(startup) : null)
 
   useEffect(() => {
     let alive = true

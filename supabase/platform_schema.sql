@@ -67,7 +67,9 @@ returns trigger
 language plpgsql
 as $$
 begin
-  if new.role is distinct from old.role and not public.is_admin() then
+  -- Website users can't change their own role. The SQL Editor (no signed-in user,
+  -- auth.uid() is null) and admins can.
+  if new.role is distinct from old.role and auth.uid() is not null and not public.is_admin() then
     new.role := old.role;
   end if;
   return new;
@@ -139,7 +141,8 @@ language plpgsql
 as $$
 begin
   new.updated_at := now();
-  if public.is_admin() then
+  -- Admins, and direct database access from the SQL Editor, may set any field.
+  if public.is_admin() or auth.uid() is null then
     return new;
   end if;
 

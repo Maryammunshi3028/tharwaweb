@@ -9,8 +9,9 @@
 }
 
 @theme {
-  --font-display: "Geist", ui-sans-serif, -apple-system, sans-serif;
-  --font-sans: "Geist", ui-sans-serif, -apple-system, sans-serif;
+  /* Bricolage Grotesque for personality in headlines, DM Sans for easy reading. Geist stays as fallback. */
+  --font-display: "Bricolage Grotesque", "Geist", ui-sans-serif, sans-serif;
+  --font-sans: "DM Sans", "Geist", ui-sans-serif, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", monospace;
 
   /* Light "Tharwa app" palette: pale blue to cream gradient, navy + gold accents.
@@ -304,13 +305,14 @@
 
   /* "Our **Certifications**" heading style from the app: light words, bold key word. */
   .title-split {
-    font-weight: 300;
-    letter-spacing: -0.01em;
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.025em;
   }
 
   .title-split b,
   .title-split strong {
-    font-weight: 650;
+    font-weight: 800;
     color: var(--color-brand-800);
   }
 
@@ -339,6 +341,47 @@
 
   .scrollbar-none {
     scrollbar-width: none;
+  }
+}
+
+/* Playful bits for the front page: stickers, highlighter marks, marquee. */
+@layer components {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .sticker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border-radius: 999px;
+    padding: 0.55rem 1rem;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 0.95rem;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    box-shadow: 0 2px 0 rgba(20, 33, 74, 0.9), 0 14px 30px -12px rgba(20, 33, 74, 0.45);
+    border: 2px solid #14214a;
+  }
+
+  /* Highlighter-marker underline; wraps cleanly across lines. */
+  .hl {
+    background-image: linear-gradient(transparent 60%, var(--hl, #e8d696) 60%, var(--hl, #e8d696) 92%, transparent 92%);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    padding: 0 0.06em;
+  }
+
+  .marquee {
+    display: flex;
+    width: max-content;
+    animation: marquee 32s linear infinite;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
   }
 }
 
