@@ -19,6 +19,16 @@ const seo = JSON.parse(readFileSync(join(root, 'src/seo/routes.json'), 'utf8'))
 const { site, routes } = seo
 const template = readFileSync(join(dist, 'index.html'), 'utf8')
 
+// Plain app shell for routes that aren't pre-built (dashboards, admin, onboarding, new
+// startups). The host rewrites unknown paths to it; it is marked noindex because those
+// pages are either private or get their real metadata once the app loads.
+writeFileSync(
+  join(dist, 'app.html'),
+  template
+    .replace(/<!--seo:start[\s\S]*?<!--seo:end-->/, '<title>TharwaQa</title> <meta name="robots" content="noindex" />')
+    .replace('<!--prerender-->', ''),
+)
+
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const abs = (path) => site.url + (path === '/' ? '/' : path)
 
