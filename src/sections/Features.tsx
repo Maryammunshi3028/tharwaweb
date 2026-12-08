@@ -57,7 +57,7 @@ const features = [
 
 export default function Features() {
   return (
-    <section className="relative overflow-hidden border-t border-white/5 py-28 lg:py-36">
+    <section className="relative overflow-hidden border-t border-brand-900/8 py-28 lg:py-36">
       <ParallaxLayer speed={30}>
         <GradientBlobs variant="dense" />
       </ParallaxLayer>
@@ -79,7 +79,7 @@ export default function Features() {
                 <span className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-blue-400/20 to-blue-500/5 text-blue-300 transition-all duration-300 group-hover:scale-110 group-hover:from-gold-500/25 group-hover:to-gold-300/5 group-hover:text-gold-300">
                   <f.icon size={20} />
                 </span>
-                <h3 className="mt-5 text-base font-semibold text-[#f3f1ea]">{f.title}</h3>
+                <h3 className="mt-5 text-base font-semibold text-ink">{f.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-smoke-300">{f.copy}</p>
               </div>
             </Reveal>

@@ -8,7 +8,7 @@ const cities = ['Doha', 'Dubai', 'Riyadh', 'Kuwait City', 'Muscat']
 
 export default function GlobalReach() {
   return (
-    <section className="relative overflow-hidden border-t border-white/5 py-28 lg:py-36">
+    <section className="relative overflow-hidden border-t border-brand-900/8 py-28 lg:py-36">
       <div className="mesh-bg absolute inset-0 -z-20 opacity-60" />
 
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-[0.85fr_1.15fr] lg:px-10">
@@ -27,7 +27,7 @@ export default function GlobalReach() {
             {cities.map((city) => (
               <span
                 key={city}
-                className="rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs text-smoke-100/80"
+                className="rounded-full border border-brand-900/12 bg-white/70 px-3.5 py-1.5 text-xs text-smoke-100/80"
               >
                 {city}
               </span>
@@ -44,7 +44,7 @@ export default function GlobalReach() {
         <Reveal delay={0.15} className="relative">
           <Suspense
             fallback={
-              <div className="mx-auto aspect-square w-full max-w-xl animate-pulse rounded-full border border-white/10 bg-navy-900/40" />
+              <div className="mx-auto aspect-square w-full max-w-xl animate-pulse rounded-full border border-brand-900/12 bg-navy-900/40" />
             }
           >
             <Globe className="mx-auto aspect-square w-full max-w-xl" />

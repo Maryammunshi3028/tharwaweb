@@ -1,0 +1,2 @@
+# Netlify: serve pre-built pages when they exist, otherwise fall back to the app.
+/*    /index.html   200

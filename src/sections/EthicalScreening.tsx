@@ -35,7 +35,7 @@ const checks = [
 
 export default function EthicalScreening() {
   return (
-    <section className="relative border-t border-white/5 py-28 lg:py-36">
+    <section className="relative border-t border-brand-900/8 py-28 lg:py-36">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <Reveal className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold-300">
@@ -54,11 +54,11 @@ export default function EthicalScreening() {
           {checks.map((check, i) => (
             <Reveal key={check.title} delay={(i % 2) * 0.08}>
               <div className="gradient-card glow-hover flex h-full items-start gap-5 rounded-3xl p-7">
-                <RadialGauge value={check.metric} size={64} stroke={6} color="#dcb876" />
+                <RadialGauge value={check.metric} size={64} stroke={6} color="#b8992f" />
                 <div>
                   <div className="flex items-center gap-2">
                     <check.icon size={16} className="text-gold-300" />
-                    <h3 className="text-base font-semibold text-[#f3f1ea]">{check.title}</h3>
+                    <h3 className="text-base font-semibold text-ink">{check.title}</h3>
                   </div>
                   <p className="mt-2 text-sm leading-relaxed text-smoke-300">{check.copy}</p>
                   <p className="mt-3 text-xs uppercase tracking-[0.08em] text-smoke-500">{check.metricLabel}</p>

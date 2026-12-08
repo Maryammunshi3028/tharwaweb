@@ -56,7 +56,7 @@ const pillars = [
     icon: BookOpen,
     bgIcon: Moon,
     example: 'Sharia-certified sukuk funds',
-    gradient: 'from-[#1d2c52] via-[#26386b] to-[#5f93e0]/40',
+
     copy: 'Every opportunity is screened against Islamic principles before it ever reaches an investor.',
   },
   {
@@ -67,7 +67,7 @@ const pillars = [
     icon: HeartPulse,
     bgIcon: Stethoscope,
     example: 'Community healthcare & clinics',
-    gradient: 'from-[#16223f] via-[#1d2c52] to-[#93b7ee]/30',
+
     copy: 'We filter out ventures that endanger health, safety, or wellbeing.',
   },
   {
@@ -78,7 +78,7 @@ const pillars = [
     icon: Lightbulb,
     bgIcon: GraduationCap,
     example: 'EdTech & local learning centers',
-    gradient: 'from-[#26386b] via-[#2f5aa8]/60 to-[#c9a15a]/25',
+
     copy: 'Every allocation comes with a plain-language explanation, building financial literacy alongside your portfolio.',
   },
   {
@@ -89,7 +89,7 @@ const pillars = [
     icon: Users,
     bgIcon: Building2,
     example: 'Family-run retail & logistics SMEs',
-    gradient: 'from-[#1d2c52] via-[#c9a15a]/25 to-[#26386b]',
+
     copy: 'Community-oriented, family-strengthening ventures are prioritized in every screening pass.',
   },
   {
@@ -100,7 +100,7 @@ const pillars = [
     icon: Landmark,
     bgIcon: Leaf,
     example: 'Agritech & sustainable farming',
-    gradient: 'from-[#16223f] via-[#26386b] to-[#dcb876]/30',
+
     copy: 'No speculation, no interest — every structure is asset-backed and transparently reported.',
   },
 ]
@@ -126,7 +126,7 @@ export default function HowItWorks() {
 
         <div className="mx-auto max-w-4xl px-6 lg:px-10">
           <div ref={timelineRef} className="relative">
-            <div className="absolute left-6 top-2 bottom-2 w-px bg-white/8 lg:left-1/2" />
+            <div className="absolute left-6 top-2 bottom-2 w-px bg-white/75 lg:left-1/2" />
             <motion.div
               className="absolute left-6 top-2 w-px bg-gradient-to-b from-gold-400 to-blue-400 lg:left-1/2"
               style={{ height: lineHeight }}
@@ -140,14 +140,14 @@ export default function HowItWorks() {
                       i % 2 === 1 ? 'lg:flex-row-reverse' : ''
                     }`}
                   >
-                    <div className="absolute left-0 top-0 grid h-12 w-12 place-items-center rounded-2xl border border-gold-400/40 bg-navy-900 text-gold-300 shadow-lg shadow-gold-500/20 lg:static lg:mx-auto lg:shrink-0">
+                    <div className="absolute left-0 top-0 grid h-12 w-12 place-items-center rounded-2xl border border-gold-400/40 bg-navy-900 text-gold-300 shadow-lg shadow-brand-700/20 lg:static lg:mx-auto lg:shrink-0">
                       <step.icon size={20} />
                     </div>
                     <div className="gradient-card glow-ambient flex-1 rounded-2xl p-6 lg:p-7">
                       <p className="text-xs font-semibold uppercase tracking-[0.12em] text-gold-300">
                         Step {i + 1}
                       </p>
-                      <h3 className="mt-2 text-xl font-semibold text-[#f3f1ea]">{step.title}</h3>
+                      <h3 className="mt-2 text-xl font-semibold text-ink">{step.title}</h3>
                       <p className="mt-2 text-sm leading-relaxed text-smoke-300">{step.copy}</p>
                     </div>
                     <div className="hidden flex-1 lg:block" />
@@ -159,7 +159,7 @@ export default function HowItWorks() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden border-t border-white/5 py-24 lg:py-32">
+      <section className="relative overflow-hidden border-t border-brand-900/8 py-24 lg:py-32">
         <div className="mesh-bg absolute inset-0 -z-20 opacity-50" />
         <ParallaxLayer speed={25}>
           <GradientBlobs variant="vivid" />
@@ -183,16 +183,16 @@ export default function HowItWorks() {
             {pillars.map((pillar, i) => (
               <Reveal key={pillar.key} delay={(i % 2) * 0.08} className={i === pillars.length - 1 ? 'lg:col-span-2' : ''}>
                 <div
-                  className={`glow-ambient relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br ${pillar.gradient} p-8`}
+                  className={`glow-ambient relative overflow-hidden rounded-3xl gradient-card p-8`}
                 >
                   <pillar.bgIcon
                     size={180}
                     strokeWidth={1}
-                    className="pointer-events-none absolute -right-8 -bottom-8 text-white/[0.06]"
+                    className="pointer-events-none absolute -right-8 -bottom-8 text-brand-700/[0.06]"
                   />
                   <div className="relative">
                     <div className="flex items-center gap-3">
-                      <span className="grid h-11 w-11 place-items-center rounded-xl border border-white/15 bg-white/10 text-white backdrop-blur">
+                      <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-100 text-brand-700">
                         <pillar.icon size={20} />
                       </span>
                       <div>
@@ -202,9 +202,9 @@ export default function HowItWorks() {
                         <p className="text-sm text-smoke-100/70">{pillar.name}</p>
                       </div>
                     </div>
-                    <h3 className="mt-5 text-lg font-semibold text-[#f3f1ea]">{pillar.label}</h3>
+                    <h3 className="mt-5 text-lg font-semibold text-ink">{pillar.label}</h3>
                     <p className="mt-2 max-w-md text-sm leading-relaxed text-smoke-100/80">{pillar.copy}</p>
-                    <span className="mt-5 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-smoke-100/85 backdrop-blur">
+                    <span className="mt-5 inline-flex items-center gap-1.5 rounded-full border border-brand-900/16 bg-white/70 px-3 py-1.5 text-xs font-medium text-smoke-100/85 backdrop-blur">
                       Example: {pillar.example}
                     </span>
                   </div>
@@ -217,9 +217,9 @@ export default function HowItWorks() {
             <MagneticButton
               onClick={() => openWaitlist()}
               strength={0.3}
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-gold-500 to-gold-300 px-6 py-3.5 text-sm font-semibold text-navy-950 shadow-lg shadow-gold-500/20"
+              className="inline-flex items-center gap-2 rounded-full btn-primary px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand-700/20"
             >
-              Join the waitlist <ArrowRight size={16} />
+              Get started <ArrowRight size={16} />
             </MagneticButton>
           </Reveal>
         </div>

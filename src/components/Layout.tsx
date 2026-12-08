@@ -3,8 +3,8 @@ import { Outlet, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import Nav from './Nav'
 import Footer from './Footer'
+import SideRegister from './SideRegister'
 import PageTransitionOverlay from './PageTransitionOverlay'
-import WaitlistModal from './WaitlistModal'
 
 export default function Layout() {
   const location = useLocation()
@@ -18,7 +18,7 @@ export default function Layout() {
   }, [location.pathname])
 
   return (
-    <div className="flex min-h-screen flex-col bg-navy-950">
+    <div className="flex min-h-screen flex-col">
       {transitionKey > 0 && <PageTransitionOverlay pathKey={String(transitionKey)} />}
       <Nav />
       <main className="flex-1">
@@ -35,7 +35,7 @@ export default function Layout() {
         </AnimatePresence>
       </main>
       <Footer />
-      <WaitlistModal />
+      <SideRegister />
     </div>
   )
 }

@@ -13,8 +13,8 @@ export default function RadialGauge({
   value,
   size = 72,
   stroke = 7,
-  color = '#c9a15a',
-  trackColor = 'rgba(255,255,255,0.08)',
+  color = '#b8992f',
+  trackColor = 'rgba(45,71,133,0.1)',
 }: RadialGaugeProps) {
   const ref = useRef<SVGSVGElement>(null)
   const inView = useInView(ref, { once: true, amount: 0.6 })

@@ -8,43 +8,37 @@ const sectors = [
     icon: Sprout,
     title: 'Agritech',
     copy: 'Sustainable farming, food security, and agricultural innovation across Qatar and the Gulf.',
-    gradient: 'from-[#1d2c52] via-[#26386b] to-[#5f93e0]/30',
   },
   {
     icon: Building2,
     title: 'Local SMEs',
     copy: 'Everyday businesses — logistics, retail, hospitality — that keep the local economy moving.',
-    gradient: 'from-[#16223f] via-[#1d2c52] to-[#93b7ee]/25',
   },
   {
     icon: HeartHandshake,
     title: 'Community & charity',
     copy: 'Give directly to community programs and causes, transparently tracked from contribution to impact.',
-    gradient: 'from-[#1d2c52] via-[#c9a15a]/25 to-[#26386b]',
   },
   {
     icon: Anchor,
     title: 'Marine support',
     copy: 'Coastal and marine conservation, sustainable fisheries, and ocean-focused ventures.',
-    gradient: 'from-[#16223f] via-[#26386b] to-[#5f93e0]/25',
   },
   {
     icon: Landmark,
     title: 'Real estate',
     copy: 'Vetted property opportunities, screened and structured under Sharia-compliant terms.',
-    gradient: 'from-[#1d2c52] via-[#26386b] to-[#dcb876]/25',
   },
   {
     icon: GraduationCap,
     title: 'Education & skills',
     copy: 'Learning centers and vocational training that build capability, not just capital.',
-    gradient: 'from-[#16223f] via-[#1d2c52] to-[#c9a15a]/20',
   },
 ]
 
 export default function Sectors() {
   return (
-    <section id="sectors" className="relative overflow-hidden border-t border-white/5 py-28 lg:py-36">
+    <section id="sectors" className="relative overflow-hidden border-t border-brand-900/8 py-28 lg:py-36">
       <ParallaxLayer speed={25}>
         <GradientBlobs variant="dense" />
       </ParallaxLayer>
@@ -67,13 +61,13 @@ export default function Sectors() {
           {sectors.map((sector, i) => (
             <Reveal key={sector.title} delay={(i % 3) * 0.07}>
               <div
-                className={`glow-hover relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br ${sector.gradient} p-7`}
+                className="gradient-card glow-hover relative h-full overflow-hidden rounded-3xl p-7"
               >
-                <span className="grid h-11 w-11 place-items-center rounded-xl border border-white/15 bg-white/10 text-white backdrop-blur">
+                <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-100 text-brand-700">
                   <sector.icon size={20} />
                 </span>
-                <h3 className="mt-5 text-lg font-semibold text-[#f3f1ea]">{sector.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-smoke-100/80">{sector.copy}</p>
+                <h3 className="mt-5 text-lg font-semibold text-ink">{sector.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-smoke-300">{sector.copy}</p>
               </div>
             </Reveal>
           ))}

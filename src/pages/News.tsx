@@ -52,7 +52,7 @@ export default function News() {
         description="We'll publish TharwaQa's own updates and quarterly market reports here as Phase 1 progresses. For now, here's the data shaping our roadmap."
       />
 
-      <section className="relative overflow-hidden border-t border-white/5 py-20 lg:py-28">
+      <section className="relative overflow-hidden border-t border-brand-900/8 py-20 lg:py-28">
         <ParallaxLayer speed={30}>
           <GradientBlobs variant="section" />
         </ParallaxLayer>
@@ -66,11 +66,11 @@ export default function News() {
                     <span className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-blue-400/20 to-blue-500/5 text-blue-300">
                       <item.icon size={20} />
                     </span>
-                    <span className="rounded-full border border-white/10 px-3 py-1 text-xs uppercase tracking-[0.08em] text-smoke-300">
+                    <span className="rounded-full border border-brand-900/12 px-3 py-1 text-xs uppercase tracking-[0.08em] text-smoke-300">
                       {item.tag}
                     </span>
                   </div>
-                  <h3 className="mt-5 text-lg font-semibold leading-snug text-[#f3f1ea]">
+                  <h3 className="mt-5 text-lg font-semibold leading-snug text-ink">
                     {item.title}
                   </h3>
                   <p className="mt-3 text-sm leading-relaxed text-smoke-300">{item.summary}</p>
@@ -81,18 +81,18 @@ export default function News() {
           </div>
 
           <Reveal delay={0.2} className="gradient-card-gold mt-16 flex flex-col items-center gap-4 rounded-3xl p-10 text-center">
-            <p className="text-lg font-semibold text-[#f3f1ea]">
+            <p className="text-lg font-semibold text-ink">
               TharwaQa's own market reports launch alongside Phase 1 onboarding.
             </p>
             <p className="max-w-md text-sm text-smoke-300">
-              Join the waitlist to get quarterly Qatar and GCC market reports the moment they're published.
+              Create a free account to get quarterly Qatar and GCC market reports the moment they're published.
             </p>
             <MagneticButton
               onClick={() => openWaitlist()}
               strength={0.3}
-              className="mt-2 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-gold-500 to-gold-300 px-6 py-3 text-sm font-semibold text-navy-950 shadow-lg shadow-gold-500/20"
+              className="mt-2 inline-flex items-center gap-2 rounded-full btn-primary px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand-700/20"
             >
-              Join the waitlist <ArrowRight size={16} />
+              Create an account <ArrowRight size={16} />
             </MagneticButton>
           </Reveal>
         </div>

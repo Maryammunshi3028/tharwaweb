@@ -1,0 +1,84 @@
+{
+  "site": {
+    "name": "TharwaQa",
+    "url": "https://tharwaqa.com",
+    "image": "/og-image.png",
+    "locale": "en_QA",
+    "email": "tharwacapitalreach@gmail.com"
+  },
+  "routes": {
+    "/": {
+      "title": "TharwaQa – Back Qatar's Startups, the Halal Way",
+      "description": "Discover Shariah-screened Qatari startups, filter them by UN SDGs and Maqasid al-Shariah, and connect directly with founders. No funds held, no jargon.",
+      "heading": "Back bold ideas. Keep it halal. Move Qatar.",
+      "priority": "1.0"
+    },
+    "/opportunities": {
+      "title": "Explore Startups – Shariah-Screened Opportunities in Qatar | TharwaQa",
+      "description": "Browse local startups and SMEs with a halal score, Shariah screening, SDG impact and Maqasid alignment. Filter by your values and connect with founders.",
+      "heading": "Explore startups",
+      "priority": "0.9"
+    },
+    "/how-it-works": {
+      "title": "How It Works – From Profile to Founder Introduction | TharwaQa",
+      "description": "Create your profile, get matched with Shariah-checked startups and meet founders directly. See every step of how TharwaQa works in Phase 1.",
+      "heading": "How TharwaQa works",
+      "priority": "0.8"
+    },
+    "/investors": {
+      "title": "For Investors – Invest by Your Values | TharwaQa",
+      "description": "Personalise by madhhab, halal tolerance, Maqasid al-Shariah and the SDGs you care about. Get a match score on every startup and connect in one tap.",
+      "heading": "Invest by what you believe in",
+      "priority": "0.8"
+    },
+    "/startups": {
+      "title": "For Founders – List Your Startup for Shariah Review | TharwaQa",
+      "description": "List your startup or SME on Qatar's Sharia-first platform. Get Shariah-reviewed, show your SDG and Maqasid impact, and meet aligned investors.",
+      "heading": "Get in front of investors who share your values",
+      "priority": "0.8"
+    },
+    "/sharia": {
+      "title": "Sharia & Compliance – Our Screening Framework | TharwaQa",
+      "description": "How TharwaQa screens every startup: halal revenue, debt and interest thresholds, purification, Shariah Board review and the four Sunni schools.",
+      "heading": "Sharia & compliance",
+      "priority": "0.7"
+    },
+    "/about": {
+      "title": "About TharwaQa – Qatar's Sharia-First Startup Platform",
+      "description": "The team and mission behind TharwaQa: connecting Qatar's local SMEs and startups with ethical investors, guided by Maqasid al-Shariah.",
+      "heading": "About TharwaQa",
+      "priority": "0.6"
+    },
+    "/faq": {
+      "title": "FAQ – Halal Screening, Personalisation & SMEs | TharwaQa",
+      "description": "What makes a startup halal on TharwaQa, how personalisation works, how SMEs get involved, Zakat and Hajj planning, and where we are heading next.",
+      "heading": "Frequently asked questions",
+      "priority": "0.6"
+    },
+    "/news": {
+      "title": "News & Market Reports | TharwaQa",
+      "description": "Updates from TharwaQa and insights on halal investing, Qatari SMEs and the GCC startup ecosystem.",
+      "heading": "News & market reports",
+      "priority": "0.5"
+    },
+    "/signup": {
+      "title": "Register – Join TharwaQa as an Investor or Founder",
+      "description": "Create your TharwaQa account in minutes. Investors get personal match scores; founders list their startup for Shariah review.",
+      "heading": "Join TharwaQa",
+      "priority": "0.6"
+    },
+    "/login": {
+      "title": "Sign In | TharwaQa",
+      "description": "Sign in to your TharwaQa investor, startup or admin account.",
+      "heading": "Sign in",
+      "priority": "0.3"
+    },
+    "/legal": {
+      "title": "Terms, Privacy & Disclosures | TharwaQa",
+      "description": "TharwaQa's terms of use, privacy policy, non-advisory and non-custodial disclosure, and Shariah interpretation disclaimer.",
+      "heading": "Legal & disclosures",
+      "priority": "0.3"
+    }
+  },
+  "private": ["/dashboard", "/startup", "/admin", "/onboarding"]
+}

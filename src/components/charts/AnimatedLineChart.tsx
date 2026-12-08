@@ -10,7 +10,7 @@ interface AnimatedLineChartProps {
 export default function AnimatedLineChart({
   points,
   gradientId,
-  colors = ['#5f93e0', '#c9a15a'],
+  colors = ['#3a5699', '#b8992f'],
   height = 70,
 }: AnimatedLineChartProps) {
   return (

@@ -11,9 +11,9 @@ const impact = [
 ]
 
 const sectors = [
-  { label: 'Agritech', pct: 42, color: '#5f93e0' },
-  { label: 'Local SMEs', pct: 58, color: '#dcb876' },
-  { label: 'Marine support', pct: 31, color: '#93b7ee' },
+  { label: 'Agritech', pct: 42, color: '#3a5699' },
+  { label: 'Local SMEs', pct: 58, color: '#b8992f' },
+  { label: 'Marine support', pct: 31, color: '#9db2e6' },
   { label: 'Community & charity', pct: 67, color: '#eac588' },
 ]
 
@@ -62,10 +62,10 @@ export default function PhoneMockup({ className = '', width = 220 }: { className
             transformStyle: 'preserve-3d',
             width,
           }}
-          className="relative mx-auto rounded-[2.2rem] border border-white/12 bg-gradient-to-b from-navy-800 to-navy-950 p-2.5 shadow-2xl shadow-black/60"
+          className="relative mx-auto rounded-[2.2rem] border border-brand-900/14 bg-gradient-to-b from-navy-800 to-navy-950 p-2.5 shadow-2xl shadow-brand-900/15"
         >
-          <div className="absolute left-1/2 top-2.5 h-1.5 w-14 -translate-x-1/2 rounded-full bg-black/40" />
-          <div className="overflow-hidden rounded-[1.7rem] border border-white/10 bg-gradient-to-b from-navy-900 to-navy-950">
+          <div className="absolute left-1/2 top-2.5 h-1.5 w-14 -translate-x-1/2 rounded-full bg-brand-950/30" />
+          <div className="overflow-hidden rounded-[1.7rem] border border-brand-900/12 bg-gradient-to-b from-navy-900 to-navy-950">
             <div className="flex items-center justify-between px-4 pt-6 pb-1">
               <span className="font-display text-[11px] tracking-wide text-smoke-100">Impact Tracker</span>
               <span className="flex items-center gap-1 rounded-full bg-emerald-400/10 px-2 py-0.5 text-[9px] text-emerald-300">
@@ -75,9 +75,9 @@ export default function PhoneMockup({ className = '', width = 220 }: { className
 
             <div className="grid grid-cols-2 gap-2 px-4 pt-4">
               {impact.map((item) => (
-                <div key={item.label} className="rounded-xl border border-white/8 bg-white/5 p-2.5">
+                <div key={item.label} className="rounded-xl border border-brand-900/10 bg-white/70 p-2.5">
                   <item.icon size={13} className="text-gold-300" />
-                  <p className="font-numeric mt-1.5 text-base font-semibold text-[#f3f1ea]">{item.value}</p>
+                  <p className="font-numeric mt-1.5 text-base font-semibold text-ink">{item.value}</p>
                   <p className="text-[8.5px] leading-tight text-smoke-400">{item.label}</p>
                 </div>
               ))}
@@ -91,7 +91,7 @@ export default function PhoneMockup({ className = '', width = 220 }: { className
                     <span>{s.label}</span>
                     <span className="font-numeric">{s.pct}%</span>
                   </div>
-                  <div className="h-1 overflow-hidden rounded-full bg-white/8">
+                  <div className="h-1 overflow-hidden rounded-full bg-white/75">
                     <motion.div
                       className="h-full rounded-full"
                       style={{ background: s.color }}

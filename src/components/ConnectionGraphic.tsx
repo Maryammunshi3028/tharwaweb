@@ -12,14 +12,14 @@ export default function ConnectionGraphic({ className = '' }: { className?: stri
     <svg viewBox="0 0 400 140" className={className} fill="none">
       <defs>
         <linearGradient id="conn-line" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#5f93e0" />
-          <stop offset="100%" stopColor="#dcb876" />
+          <stop offset="0%" stopColor="#3a5699" />
+          <stop offset="100%" stopColor="#b8992f" />
         </linearGradient>
       </defs>
 
       {/* orbit rings */}
-      <circle cx="70" cy="70" r="46" stroke="#5f93e0" strokeOpacity="0.18" strokeWidth="1" />
-      <circle cx="330" cy="70" r="46" stroke="#dcb876" strokeOpacity="0.18" strokeWidth="1" />
+      <circle cx="70" cy="70" r="46" stroke="#3a5699" strokeOpacity="0.18" strokeWidth="1" />
+      <circle cx="330" cy="70" r="46" stroke="#b8992f" strokeOpacity="0.18" strokeWidth="1" />
 
       {/* connecting path */}
       <motion.path
@@ -37,7 +37,7 @@ export default function ConnectionGraphic({ className = '' }: { className?: stri
       {/* traveling pulse */}
       <motion.circle
         r="4"
-        fill="#dcb876"
+        fill="#b8992f"
         initial={{ opacity: 0 }}
         whileInView={{
           opacity: [0, 1, 1, 0],
@@ -49,7 +49,7 @@ export default function ConnectionGraphic({ className = '' }: { className?: stri
       />
 
       {/* investor node */}
-      <circle cx="70" cy="70" r="28" fill="#101a30" stroke="#5f93e0" strokeOpacity="0.5" strokeWidth="1.5" />
+      <circle cx="70" cy="70" r="28" fill="#ffffff" stroke="#3a5699" strokeOpacity="0.5" strokeWidth="1.5" />
       <foreignObject x="54" y="54" width="32" height="32">
         <div className="grid h-8 w-8 place-items-center text-blue-300">
           <TrendingUp size={18} />
@@ -60,7 +60,7 @@ export default function ConnectionGraphic({ className = '' }: { className?: stri
       </text>
 
       {/* SME node */}
-      <circle cx="330" cy="70" r="28" fill="#101a30" stroke="#dcb876" strokeOpacity="0.5" strokeWidth="1.5" />
+      <circle cx="330" cy="70" r="28" fill="#ffffff" stroke="#b8992f" strokeOpacity="0.5" strokeWidth="1.5" />
       <foreignObject x="314" y="54" width="32" height="32">
         <div className="grid h-8 w-8 place-items-center text-gold-300">
           <Store size={18} />
