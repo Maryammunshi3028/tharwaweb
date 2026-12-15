@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { LayoutDashboard, Menu, X } from 'lucide-react'
 import { motion, AnimatePresence } from 'motion/react'
-import logo from '../assets/logo.png'
+import logo from '../assets/logo-mark.svg'
 import { homeFor, useAuth } from '../context/AuthContext'
 
 const navLinks = [
@@ -48,7 +48,7 @@ export default function Nav() {
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3 lg:px-10">
         <Link to="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
-          <img src={logo} alt="" className="h-9 w-9 rounded-lg" />
+          <img src={logo} alt="" className="h-9 w-9" />
           <span className="text-lg font-light tracking-tight text-ink">
             Tharwa<b className="font-semibold text-brand-800">Qa</b>
           </span>

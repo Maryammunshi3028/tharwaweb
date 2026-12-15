@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { ShieldCheck } from 'lucide-react'
-import logo from '../../assets/logo.png'
+import logo from '../../assets/logo-mark.svg'
 import { isDemoMode } from '../../lib/api'
 
 interface Props {
@@ -44,7 +44,7 @@ export default function AuthShell({ children, aside = defaultAside, wide = false
           </svg>
 
           <Link to="/" className="relative flex items-center gap-3">
-            <img src={logo} alt="" className="h-10 w-10 rounded-xl ring-2 ring-white/30" />
+            <img src={logo} alt="" className="h-10 w-10 rounded-[9px] ring-2 ring-white/25" />
             <span className="text-xl font-light tracking-tight">
               Tharwa<b className="font-semibold">Qa</b>
             </span>
@@ -70,7 +70,7 @@ export default function AuthShell({ children, aside = defaultAside, wide = false
         <main className="flex min-h-screen flex-col px-5 py-8 sm:px-10">
           <div className="flex items-center justify-between lg:justify-end">
             <Link to="/" className="flex items-center gap-2 lg:hidden">
-              <img src={logo} alt="" className="h-9 w-9 rounded-lg" />
+              <img src={logo} alt="" className="h-9 w-9" />
               <span className="text-lg font-light text-ink">
                 Tharwa<b className="font-semibold">Qa</b>
               </span>

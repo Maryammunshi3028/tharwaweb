@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Mail } from 'lucide-react'
-import logo from '../assets/logo.png'
+import logo from '../assets/logo-mark.svg'
 import { useWaitlist } from '../context/WaitlistContext'
 
 export default function Footer() {
@@ -12,7 +12,7 @@ export default function Footer() {
         <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
           <div>
             <div className="flex items-center gap-3">
-              <img src={logo} alt="TharwaQa" className="h-9 w-9 rounded-lg" />
+              <img src={logo} alt="TharwaQa" className="h-9 w-9" />
               <span className="font-display text-lg text-ink">TharwaQa</span>
             </div>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-smoke-300">

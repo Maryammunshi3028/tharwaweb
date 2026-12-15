@@ -15,7 +15,7 @@ import {
   Users,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
-import logo from '../../assets/logo.png'
+import logo from '../../assets/logo-mark.svg'
 import { homeFor, useAuth } from '../../context/AuthContext'
 import type { Role } from '../../lib/types'
 import { Spinner } from './ui'
@@ -76,7 +76,7 @@ export default function AppShell({ role }: { role: Role }) {
         {/* Sidebar (desktop) */}
         <aside className="sticky top-0 hidden h-screen flex-col border-r border-white/80 bg-white/55 px-5 py-6 backdrop-blur-xl lg:flex">
           <Link to="/" className="flex items-center gap-3 px-2">
-            <img src={logo} alt="" className="h-9 w-9 rounded-xl" />
+            <img src={logo} alt="" className="h-9 w-9" />
             <span className="text-lg font-light text-ink">
               Tharwa<b className="font-semibold">Qa</b>
             </span>
