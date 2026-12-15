@@ -15,6 +15,7 @@ import { ForInvestors, ForStartups } from './pages/Audiences'
 import Legal from './pages/Legal'
 import SignUp from './pages/auth/SignUp'
 import Login from './pages/auth/Login'
+import { ForgotPassword, ResetPassword } from './pages/auth/PasswordReset'
 import InvestorOnboarding from './pages/onboarding/InvestorOnboarding'
 import StartupOnboarding from './pages/onboarding/StartupOnboarding'
 import InvestorHome from './pages/dashboard/InvestorHome'
@@ -59,6 +60,8 @@ function App() {
         {/* Auth & onboarding */}
         <Route path="signup" element={<SignUp />} />
         <Route path="login" element={<Login />} />
+        <Route path="forgot-password" element={<ForgotPassword />} />
+        <Route path="reset-password" element={<ResetPassword />} />
         <Route
           path="onboarding/investor"
           element={

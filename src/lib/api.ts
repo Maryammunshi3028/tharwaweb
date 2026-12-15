@@ -46,6 +46,10 @@ interface Backend {
   signUp(input: SignUpInput): Promise<{ needsEmailConfirm: boolean }>
   signIn(email: string, password: string): Promise<void>
   signOut(): Promise<void>
+  /** Emails a link to /reset-password. Resolves even if the email has no account, so accounts can't be guessed. */
+  requestPasswordReset(email: string): Promise<void>
+  /** Sets a new password for the signed-in user (after following the reset link). */
+  updatePassword(password: string): Promise<void>
   getProfile(userId: string): Promise<Profile | null>
   updateProfile(userId: string, patch: Partial<Profile>): Promise<Profile>
   listPublished(): Promise<Startup[]>
@@ -332,6 +336,17 @@ const demoBackend: Backend = {
     db.sessionUserId = null
     persistDemo()
     emitDemo(db)
+  },
+  async requestPasswordReset() {
+    // Demo mode has no email; the reset page explains this instead.
+    await delay()
+  },
+  async updatePassword(password) {
+    const db = await loadDemo()
+    const user = db.users.find((u) => u.id === db.sessionUserId)
+    if (!user) throw new Error('Your reset link has expired. Request a new one.')
+    user.pwHash = await hash(password)
+    persistDemo()
   },
   async getProfile(userId) {
     const db = await loadDemo()
@@ -672,6 +687,24 @@ const supabaseBackend: Backend = {
   },
   async signOut() {
     await supabase.auth.signOut()
+  },
+  async requestPasswordReset(email) {
+    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+      redirectTo: `${window.location.origin}/reset-password`,
+    })
+    // Only surface rate limits and similar; never reveal whether the email has an account.
+    if (error && /rate|too many/i.test(error.message)) throw new Error('Too many reset emails were requested. Wait a few minutes, then try again.')
+  },
+  async updatePassword(password) {
+    const { error } = await supabase.auth.updateUser({ password })
+    if (error)
+      throw new Error(
+        /session|expired|jwt/i.test(error.message)
+          ? 'Your reset link has expired. Request a new one.'
+          : /different from the old/i.test(error.message)
+            ? 'Choose a password different from your old one.'
+            : error.message,
+      )
   },
   async getProfile(userId) {
     const row = check(await supabase.from('profiles').select('*').eq('id', userId).maybeSingle())

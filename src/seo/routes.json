@@ -80,5 +80,5 @@
       "priority": "0.3"
     }
   },
-  "private": ["/dashboard", "/startup", "/admin", "/onboarding"]
+  "private": ["/dashboard", "/startup", "/admin", "/onboarding", "/forgot-password", "/reset-password"]
 }
