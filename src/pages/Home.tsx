@@ -81,19 +81,11 @@ function Hero({ startups, onExplore, onOpen }: { startups: Startup[] | null; onE
       <GradientBlobs variant="hero" />
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-[1.15fr_1fr] lg:px-10">
         <div>
-          <motion.p
-            initial={{ opacity: 0, y: 10, rotate: -3 }}
-            animate={{ opacity: 1, y: 0, rotate: -2 }}
-            className="sticker bg-white text-sm text-ink"
-          >
-            <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-emerald-500" /> {live || '—'} startups live in Qatar
-          </motion.p>
-
           <motion.h1
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-7 font-display text-[3.4rem] leading-[0.95] font-extrabold tracking-[-0.04em] text-ink sm:text-7xl lg:text-[5.6rem]"
+            className="font-display text-[3.4rem] leading-[0.95] font-extrabold tracking-[-0.04em] text-ink sm:text-7xl lg:text-[5.6rem]"
           >
             Back bold ideas.
             <br />
@@ -156,8 +148,6 @@ function Hero({ startups, onExplore, onOpen }: { startups: Startup[] | null; onE
   )
 }
 
-const bubbleColors = ['#E5243B', '#26BDE2', '#FCC30B', '#4C9F38', '#DD1367', '#0A97D9', '#FD6925', '#56C02B']
-
 function HeroPhone({ startups, onOpen }: { startups: Startup[] | null; onOpen: (s: Startup) => void }) {
   const featured = useMemo(
     () => (startups ?? []).filter((s) => s.featured).concat((startups ?? []).filter((s) => !s.featured)).slice(0, 6),
@@ -174,25 +164,6 @@ function HeroPhone({ startups, onOpen }: { startups: Startup[] | null; onOpen: (
 
   return (
     <div className="relative mx-auto h-[640px] w-full max-w-[520px]">
-      {/* SDG-coloured bubbles */}
-      {bubbleColors.map((c, k) => (
-        <motion.span
-          key={c}
-          aria-hidden
-          className="absolute rounded-full"
-          style={{
-            background: c,
-            width: [46, 22, 64, 18, 30, 54, 14, 26][k],
-            height: [46, 22, 64, 18, 30, 54, 14, 26][k],
-            left: ['4%', '18%', '82%', '90%', '8%', '72%', '48%', '30%'][k],
-            top: ['12%', '78%', '8%', '46%', '56%', '84%', '2%', '94%'][k],
-            opacity: 0.85,
-          }}
-          animate={{ y: [0, k % 2 ? 14 : -14, 0] }}
-          transition={{ duration: 4 + k * 0.6, repeat: Infinity, ease: 'easeInOut' }}
-        />
-      ))}
-
       {/* the phone */}
       <motion.div
         initial={{ opacity: 0, y: 40, rotate: 0 }}
