@@ -1,0 +1,50 @@
+%!PS-Adobe-3.0 EPSF-3.0
+%%Title: TharwaQa logo
+%%Creator: TharwaQa
+%%BoundingBox: 0 0 480 480
+%%HiResBoundingBox: 0 0 480 480
+%%DocumentData: Clean7Bit
+%%LanguageLevel: 2
+%%Pages: 1
+%%EndComments
+%%BeginProlog
+% Logo drawn on a 120 x 120 grid, scaled 4x to 480 x 480 pt. Pure vector.
+% Colours: navy #1F3366, white #FFFFFF, gold #D4B14A
+/navy { 0.1216 0.2000 0.4000 setrgbcolor } bind def
+/gold { 0.8314 0.6941 0.2902 setrgbcolor } bind def
+/white { 1 1 1 setrgbcolor } bind def
+%%EndProlog
+%%Page: 1 1
+gsave
+4 4 scale
+
+% rounded navy tile, 6..114 with 28 radius
+navy
+newpath
+34 6 moveto
+114 6 114 114 28 arct
+114 114 6 114 28 arct
+6 114 6 6 28 arct
+6 6 114 6 28 arct
+closepath fill
+
+% white bowl of the letter tha
+white
+12 setlinewidth
+1 setlinecap
+1 setlinejoin
+newpath
+31 62 moveto
+31 38 40.6667 26 60 26 curveto
+79.3333 26 89 38 89 62 curveto
+stroke
+
+% three gold dots
+gold
+newpath 60 93 8.5 0 360 arc closepath fill
+newpath 48 76 8.5 0 360 arc closepath fill
+newpath 72 76 8.5 0 360 arc closepath fill
+
+grestore
+showpage
+%%EOF
